@@ -248,4 +248,6 @@ body[data-scene=shenzhen].leafy .bgs::before{content:"";position:absolute;inset:
 .wdw{margin:0 0 20px}.wdw img{display:block;width:100%;height:auto;max-height:92svh;object-fit:cover}
 @media(prefers-reduced-motion:reduce){.wd>img.on{animation:none}}.still .wd>img.on{animation:none}
 
-.lk{cursor:default}nav .lk,#line .lk{opacity:.6}#mm .mg .lk img{filter:brightness(.4) saturate(.6)}#mm .mg .lk span{opacity:.7}#dl li a.lk{opacity:.5}:is(nav,#line,#dl) .lk:hover,#dl .lk:hover b{text-decoration:none}#cur.lock #curt{white-space:nowrap;text-shadow:0 1px 6px #0d1f26,0 0 2px #0d1f26}
+/* the Chagee case study sits on the campaign's deep blue; everything else keeps its petrol */
+:root:has(body[data-proj=the-art-of-tea]){--petrol:#0E2C86;--deep:#0A1E5C;--dim:#d3d2d6}
+.lk{cursor:default}nav .lk,#line .lk{opacity:.6}#mm .mg .lk img{filter:brightness(.4) saturate(.6)}#mm .mg .lk span{opacity:.7}#dl li a.lk{opacity:.5}:is(nav,#line,#dl) .lk:hover,#dl .lk:hover b{text-decoration:none}.pc.lk{opacity:.55}.pc.lk:hover .pi>*{transform:none}.pg.ov{grid-template-columns:repeat(3,minmax(0,1fr))}.cw .ovn{margin:12px 0 22px}@media(max-width:760px){.pg.ov{grid-template-columns:minmax(0,1fr)}}#cur.lock #curt{white-space:nowrap;text-shadow:0 1px 6px #0d1f26,0 0 2px #0d1f26}
