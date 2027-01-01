@@ -1,3 +1,4 @@
+@font-face{font-family:"Luckin Heavy";src:url(img/lk-heavy.woff2) format("woff2");font-weight:900;font-display:swap}
 :root{--petrol:#142b34;--deep:#0d1f26;--silk:#f7e6d5;--haze:#efc9a6;--red:#c8371f;--line:#f7e6d533;--dim:#c9c3b9;--serif:"Instrument Serif","Songti SC","Noto Serif SC","Noto Serif CJK SC",serif;--mono:"DM Mono","PingFang SC","Noto Sans SC",ui-monospace,monospace;--nb:.6}
 *{box-sizing:border-box;min-width:0}html{background:var(--petrol);scroll-padding-top:80px}html.big{font-size:19px}
 body{margin:0;color-scheme:dark;background:var(--petrol);color:var(--silk);font:1rem/1.6 "Instrument Sans","PingFang SC","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
@@ -251,11 +252,22 @@ body[data-scene=shenzhen].leafy .bgs::before{content:"";position:absolute;inset:
 @media(prefers-reduced-motion:reduce){.adk{height:auto}.adk .rp{display:grid}}
 @media(prefers-reduced-motion:reduce){.wd>img.on{animation:none}}.still .wd>img.on{animation:none}
 
-/* the Chagee case study sits on the campaign's deep blue; everything else keeps its petrol */
+/* each case study sits on a colour from its own campaign palette; everything else keeps its petrol */
+:root:has(body[data-proj=between-points]){--petrol:#06428F;--deep:#042C61;--dim:#d3d2d6}
+:root:has(body[data-proj=behind-every-question]){--petrol:#063E4B;--deep:#042A33}
+/* Luckin is the one light sheet: toasted rice ground, deep blue type. The menu, dialogs, opening film and footer stay dark */
+:root:has(body[data-proj=partly-cloudy]){--petrol:#E3D2AA;--silk:#082B83;--deep:#F8F5EE;--dim:#3F4A6B;--line:#082B8340;--haze:#1854C7}
+body[data-proj=partly-cloudy]{color-scheme:light}
+body[data-proj=partly-cloudy] :is(dialog,.op,#sh,#ft){--silk:#F8F5EE;--deep:#061F5F;--dim:#d8d6da;--line:#f7e6d533;--haze:#efc9a6;color:#F8F5EE;color-scheme:dark}body[data-proj=partly-cloudy] dialog{--petrol:#082B83}
+body[data-proj=partly-cloudy] :is(header,.ps-sb) .pill{border-color:#082B8380}body[data-proj=partly-cloudy] :is(header,.ps-sb) .pill.main:hover{background:#1854C7}
+body[data-proj=partly-cloudy] header .gk{fill:#B96A35}body[data-proj=partly-cloudy].op-fly header{color:#F8F5EE}
+body[data-proj=partly-cloudy] .ps-sl h1 em{color:#1854C7}body[data-proj=partly-cloudy] .ps-sl dl,body[data-proj=partly-cloudy] .bar.ps-sb .cw::after{border-color:#082B8366}
+body[data-proj=partly-cloudy] .kit{border-image:none}body[data-proj=partly-cloudy] .kit .sw li{box-shadow:inset 0 0 0 1px #082B8340}body[data-proj=partly-cloudy] .outs .mt{background:#082B832e}
+body[data-proj=partly-cloudy] #cur{color:#082B83;filter:drop-shadow(0 0 2px #fff)}body[data-proj=partly-cloudy] #cur #curt{text-shadow:0 0 4px #F8F5EE}
 :root:has(body[data-proj=the-art-of-tea]){--petrol:#0E2C86;--deep:#0A1E5C;--dim:#d3d2d6}
 .lk{cursor:default}nav .lk,#line .lk{opacity:.6}#mm .mg .lk img{filter:brightness(.4) saturate(.6)}#mm .mg .lk span{opacity:.7}#dl li a.lk{opacity:.5}:is(nav,#line,#dl) .lk:hover,#dl .lk:hover b{text-decoration:none}.pc.lk{opacity:.55}.pc.lk:hover .pi>*{transform:none}.pg.ov{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.pg.ov{grid-template-columns:repeat(2,minmax(0,1fr))}}.cw .ovn{margin:12px 0 22px}@media(max-width:760px){.pg.ov{grid-template-columns:minmax(0,1fr)}}#cur.lock #curt{white-space:nowrap;text-shadow:0 1px 6px #0d1f26,0 0 2px #0d1f26}
 
-.spec b.z,.spec b.z2{font-family:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-style:normal;letter-spacing:.03em;line-height:1.3}.spec b.z{font-weight:500;font-size:clamp(28px,4.3vw,64px);white-space:nowrap}.spec b.z2{font-weight:400;font-size:clamp(18px,1.9vw,26px)}
+.spec b.z,.spec b.z2{font-family:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-style:normal;letter-spacing:.03em;line-height:1.3}.spec b.z{font-family:"Luckin Heavy","Noto Sans SC","PingFang SC",sans-serif;font-weight:900;letter-spacing:-.02em;font-size:clamp(28px,4.3vw,64px);white-space:nowrap}.spec b.z2{font-weight:400;font-size:clamp(18px,1.9vw,26px)}
 
 .wh.w3{grid-template-columns:repeat(3,minmax(0,1fr))}.wh .gt{margin-top:14px;color:var(--dim)}.wh .gt b{font-weight:600;color:var(--ink,inherit)}.bud .outs{padding:0}.bud .outs.four .n{font-size:min(7vw,96px);line-height:1}.bud h3{font:400 clamp(21px,1.8vw,27px)/1.1 var(--serif);margin:14px 0 8px}
 @media(max-width:760px){.wh.w3{grid-template-columns:minmax(0,1fr)}.bud .outs.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}.bud .outs.four .n{font-size:19vw}}
