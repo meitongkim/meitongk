@@ -73,9 +73,16 @@ const planOf=(k,rw)=>`<div class="two sg8"><h2>${T('The strategy','策略')}</h2
 const measureOf=(k,rw)=>`<div class="mn"><h2>${T('The customer <em>journey</em>','顾客<em>旅程</em>')}</h2><ol class="wy">${k.way.map(([t,d])=>`<li><h3>${L(t)}</h3><p>${L(d)}</p></li>`).join('')}</ol></div>
  <div class="two"><h2>${T('How I would measure it','如何衡量')}</h2><div>${rw(k.kpi)}<p class="dim">${T('The campaign has not run, so there are no results to show.','广告尚未投放，因此没有成果数据。')}</p></div></div>
  <div class="two"><h2>${T('What still needs testing','尚待验证')}</h2><ul class="big">${k.test.map(t=>`<li>${L(t)}</li>`).join('')}</ul></div>`;
+// a launch plan: audience and brand context before the work; the frames, phases, budget and order path after it
+const launchA=(k,rw)=>`<div class="two sg8"><h2>${T('The audience','受众')}</h2><div><p class="say">${L(k.say)}</p>${rw(k.who)}<p class="dim">${T('The audience is a hypothesis, still to be tested.','受众为假设，尚待验证。')} <a href="${k.src}" target="_blank" rel="noopener">${T('Source: Luckin Coffee Form 20-F, fiscal 2025','来源：瑞幸咖啡 2025 财年 20-F 年报')}</a></p></div></div>`;
+const launchB=(k,rw)=>`<div class="two"><h2>${T('The seven frames','七个画面')}</h2><div>${rw(k.frames)}<p class="dim">${T('The first three are finished. The other four are planned.','前三个已完成，其余四个在计划中。')}</p></div></div>
+ <div class="mn"><h2>${T('The launch <em>plan</em>','上市<em>计划</em>')}</h2><div class="wh w3">${k.phase.map(([t,d,g])=>`<article><h3>${L(t)}</h3><p>${L(d)}</p><p class="gt"><b>${T('Decision:','决策：')}</b> ${L(g)}</p></article>`).join('')}</div></div>
+ <div class="mn bud"><h2>${T('Where the budget <em>goes</em>','预算<em>分配</em>')}</h2><div class="outs four">${k.budget.map(([n,t,d])=>`<div><b class="n">${n}%</b><h3>${L(t)}</h3><p>${L(d)}</p></div>`).join('')}</div></div>
+ <div class="two"><h2>${T('From ad to order','从广告到下单')}</h2><div>${rw(k.order)}<p class="dim">${T('A proposed plan. The campaign has not run, so there are no results to show.','以上为拟定计划。广告尚未投放，因此没有成果数据。')}</p></div></div>`;
 // built from a written brief
 const briefed=(p,rw,sw)=>{const c=p.camp;return`<div class="two"><h2>${T('The brief','简报')}</h2>${rw(c.brief)}</div>
  ${c.plan?planOf(c.plan,rw):''}
+ ${c.launch?launchA(c.launch,rw):''}
  ${c.menu?menuOf(c.menu,rw,c.shots):''}
  <div class="kit" style="--kb:${c.kb||c.pal[1][1]}"><div class="two"><h2>${T('Typography','字体')}</h2><div class="spec se" style="--cb:${c.cb||c.ac};--ct:${c.ct||c.pal[1][1]}">${c.type.map(([k,t,n])=>`<div><b class="${k}" lang="${/[\u4e00-\u9fff]/.test(t)?'zh':'en'}">${t}</b><span>${L(n)}</span></div>`).join('')}</div></div>
  <div class="two"><h2>${T('Colour','色彩')}</h2><div>${sw(c.pal,c.pal.length===5?'five':'six')}</div></div>
@@ -83,6 +90,8 @@ const briefed=(p,rw,sw)=>{const c=p.camp;return`<div class="two"><h2>${T('The br
  ${c.goal?`<div class="two"><h2>${T('What it aims for','目标')}</h2><div><p>${T('The brief sets one goal for a proposed pilot. These are targets, not results: the campaign has not run.','简报为拟议中的试投放设定了一个目标。以下为目标而非成果，广告尚未投放。')}</p></div></div>
  <div class="outs">${c.goal.map(o=>`<div><b class="n">${o[0]}</b><p>${L(o[1])}</p></div>`).join('')}</div>`:''}
  ${c.plan?measureOf(c.plan,rw):''}
+ ${c.launch?launchB(c.launch,rw):''}
+ ${p.id==='partly-cloudy'?`<p class="cn">${T('Concept, art direction and campaign by Kim Mei Tong, made with AI tools. All campaign images are AI-generated. The drink is a proposal, not a Luckin Coffee product. The Luckin Coffee name and logo belong to Luckin Coffee.','创意、艺术指导与整套广告由 Kim Mei Tong 借助 AI 工具完成。所有广告图像均由 AI 生成。饮品为概念提案，并非瑞幸咖啡在售产品。Luckin Coffee 瑞幸咖啡名称与标志归瑞幸咖啡所有。')}</p>`:''}
  ${p.id==='the-art-of-tea'?`<p class="cn">${T('Concept, art direction and campaign by Kim Mei Tong, made with AI tools. All campaign images are AI-generated. The CHAGEE name and logo belong to CHAGEE.','创意、艺术指导与整套广告由 Kim Mei Tong 借助 AI 工具完成。所有广告图像均由 AI 生成。CHAGEE 名称与标志归霸王茶姬所有。')}</p>`:''}
  <p class="cn">${T('An independent concept. Not commissioned by, affiliated with or endorsed by '+c.brand+'.','独立概念创作，并非受 '+c.brand+' 委托，与该品牌无关联，亦未获其认可。')}</p>`};
 // the campaign film: one press plays it with sound, then the browser's own controls take over

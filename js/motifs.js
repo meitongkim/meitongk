@@ -14,6 +14,7 @@ const ART={'between-points':['M50 8A42 42 0 1 1 49.9 8Z','M17 24C40 34 40 66 17 
  brainink:['M50 26C38 14 20 14 6 20V78C20 72 38 72 50 84','M50 26C62 14 80 14 94 20V78C80 72 62 72 50 84','M50 26V84'],
  tllc:['M8 22H92V80H8Z','M8 22L50 56 92 22'],
  'behind-every-question':['M50.0 31.0C68.0 22.2 65.1 4.2 50.0 5.0C34.9 4.2 32.0 22.2 50.0 31.0','M56.7 35.8C70.6 50.3 86.8 41.9 81.4 27.8C77.5 13.2 59.5 16.0 56.7 35.8','M54.1 43.7C44.7 61.4 57.7 74.2 69.4 64.7C82.1 56.5 73.9 40.2 54.1 43.7','M45.9 43.7C26.1 40.2 17.9 56.5 30.6 64.7C42.3 74.2 55.3 61.4 45.9 43.7','M43.3 35.8C40.5 16.0 22.5 13.2 18.6 27.8C13.2 41.9 29.4 50.3 43.3 35.8','M50 70C51 80 49 88 45 97'],
+ 'partly-cloudy':['M28 38C14 38 15 23 28 24 30 9 50 7 54 19 66 11 81 24 73 32 76 36 73 38 69 38Z', 'M20 47H80', 'M25 47L32 93H68L75 47', 'M29 68C40 59 57 76 71.500 66'],
  'the-art-of-tea':['M16 46H84C84 70 70 84 50 84 30 84 16 70 16 46Z','M22 92H78','M84 52C98 50 98 68 79 68','M38 36C30 26 46 20 38 8','M58 36C50 26 66 20 58 8']},
  HUE=['247,230,213','239,201,166','150,205,235','255,170,120'];
 const plot=id=>{const ps=(ART[id]||ART['the-art-of-tea']).map(d=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);return[p,p.getTotalLength()]}),tot=ps.reduce((a,p)=>a+p[1],0),step=tot/92,out=[];
@@ -52,7 +53,7 @@ const rain={few:[[21,28,1.22,0],[41,46,1.0,0],[62,30,1.3,0],[83,44,1.08,0]],few2
 
 /* Garden: a wishing tree. Paper tags hang from the ginkgo on vermilion cords, each inked with the project's mark */
 // The sheet fills .78 x .843 of its picture, a little below centre
-const TK=1,TA=1000/1300,sheet=(g,im,s,k=1)=>{const h=s*TK*k*1,w=h*TA;g.drawImage(im,-w/2,-h/2-s*.018*k,w,h)},tagOf=n=>pic(`img/tag-${Math.max(0,['ysp','sib','brainink','tllc',,,,,'between-points','behind-every-question','the-art-of-tea'].indexOf(n.p.id))}.webp`);
+const TK=1,TA=1000/1300,sheet=(g,im,s,k=1)=>{const h=s*TK*k*1,w=h*TA;g.drawImage(im,-w/2,-h/2-s*.018*k,w,h)},tagOf=n=>pic(`img/tag-${Math.max(0,['ysp','sib','brainink','tllc',,,,,'between-points','behind-every-question','the-art-of-tea','partly-cloudy'].indexOf(n.p.id))}.webp`);
 const rope=(g,im,w,P)=>{const N=26,at=t=>{const u=1-t;return[u*u*P[0]+2*u*t*P[2]+t*t*P[4],u*u*P[1]+2*u*t*P[3]+t*t*P[5]]};let v=0;for(let i=0;i<N;i++){const a=at(i/N),b=at((i+1)/N),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),sl=Math.min(64,l/w*32);if(v+sl>128)v=(v%32);g.save();g.translate(a[0],a[1]);g.rotate(Math.atan2(-dx,dy));g.drawImage(im,0,v,32,sl,-w/2,-.4,w,l+.8);g.restore();v+=sl}};
 // a few of the tree's own leaves where each cord disappears into the branches
 const sprig=i=>cvs(300,240,g=>{const L=pic('img/leaves.webp');g.filter='sepia(.62) saturate(1.75) hue-rotate(-10deg) brightness(.78)';for(let j=0;j<64;j++){const a=(j*2.399+i),r=4+Math.sqrt(j)*13.5,z=36+((j*7+i*3)%5)*5;g.save();g.translate(150+Math.cos(a)*r*1.25,112+Math.sin(a)*r*.72);g.rotate(a+j);g.drawImage(L,((j+i)%8)*256,0,256,256,-z/2,-z/2,z,z);g.restore()}});
